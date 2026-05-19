@@ -38,14 +38,6 @@ function UpdateTaskForm({ id }: { id: string }) {
 
   const selectedTask = tasks.find((v) => v.id === id);
 
-  if (!selectedTask) {
-    return (
-      <Card className="w-full flex items-center justify-center">
-        <h1 className="text-4xl font-bold font-heading">Task Not Found</h1>
-      </Card>
-    );
-  }
-
   const {
     handleSubmit,
     control,
@@ -54,13 +46,21 @@ function UpdateTaskForm({ id }: { id: string }) {
   } = useForm<AddTaskTypes>({
     resolver: zodResolver(addTaskSchema),
     defaultValues: {
-      title: selectedTask.title ?? "",
-      description: selectedTask.description ?? "",
-      category: selectedTask.category ?? undefined,
-      priority: selectedTask.priority ?? undefined,
-      dueDate: selectedTask.dueDate ?? undefined,
+      title: selectedTask?.title ?? "",
+      description: selectedTask?.description ?? "",
+      category: selectedTask?.category ?? undefined,
+      priority: selectedTask?.priority ?? undefined,
+      dueDate: selectedTask?.dueDate ?? undefined,
     },
   });
+
+  if (!selectedTask) {
+    return (
+      <Card className="w-full flex items-center justify-center">
+        <h1 className="text-4xl font-bold font-heading">Task Not Found</h1>
+      </Card>
+    );
+  }
 
   const onSubmit = (values: AddTaskTypes) => {
     updateTask(id, { ...values });
