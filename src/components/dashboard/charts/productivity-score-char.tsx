@@ -52,7 +52,7 @@ function ProductivityScoreChart() {
     <Card>
       <CardHeader>
         <CardTitle>Productivity Score</CardTitle>
-        <CardDescription>Based on your task activity weekly</CardDescription>
+        <CardDescription>Based on your task activity daily</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col items-center gap-2">
         <div className="relative">
